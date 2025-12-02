@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: star_designs_raw
+    database: STARDESIGNS
+    schema: RAW
+    tables:
+      - name: ORDERS
+      - name: PRODUCTS
+      - name: CUSTOMERS
+      - name: REVIEWS
+      - name: SOCIAL_MEDIA
+      - name: WEB_LOGS

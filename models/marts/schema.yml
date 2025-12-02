@@ -1,0 +1,84 @@
+version: 2
+
+models:
+
+  - name: dim_customers
+    description: "Star Designs customer master dimension"
+    columns:
+      - name: customer_id
+        description: "Business key for customer"
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "Product catalog dimension"
+    columns:
+      - name: product_id
+        description: "Business key for product"
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    description: "Transactional fact table for orders"
+    columns:
+      - name: order_id
+        description: "Primary identifier for each order"
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: "Foreign key to customer dimension"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: product_id
+        description: "Foreign key to product dimension"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+  - name: dim_product_reviews
+    description: "Aggregated customer review ratings for each product"
+    columns:
+      - name: product_id
+        description: "Product reference used to connect reviews"
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_product_sentiment
+    description: "Social media product sentiment scoring table"
+    columns:
+      - name: sentiment_score
+        description: "Numerical sentiment score derived from seed mapping"
+        tests:
+          - not_null
+
+  - name: fact_product_engagement
+    description: "Unified behavior model combining reviews and sentiment"
+    columns:
+      - name: product_sk
+        description: "Surrogate key reference to product dimension"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_sk
+
+  - name: product_performance
+    description: "Aggregated performance combining sentiment, reviews, and orders"
+    columns:
+      - name: product_id
+        description: "Foreign key reference to dim_products"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id

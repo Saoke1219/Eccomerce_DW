@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: snap_customers
+    description: "Tracks customer profile changes over time"
+
+  - name: snap_products
+    description: "Tracks price and stock changes"
+
+  - name: snap_social_sentiment
+    description: "Tracks evolving sentiment over time"

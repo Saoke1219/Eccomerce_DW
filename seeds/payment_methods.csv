@@ -1,0 +1,7 @@
+payment_method,category
+Card,Digital
+Mobile Money,Digital
+Cash,Offline
+Gift Voucher,Promotional
+PayPal,Digital
+Bank Transfer,Offline

@@ -1,0 +1,36 @@
+name: 'star_designs_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'star_designs_dbt'
+
+model-paths: ['models']
+seed-paths: ['seeds']
+snapshot-paths: ['snapshots']
+test-paths: ['tests']
+macro-paths: ['macros']
+analysis-paths: ['analyses'] # Added this back from previous logs
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Add the on-run-start hooks back if you removed them
+on-run-start:
+  - "ALTER WAREHOUSE STAR_WH RESUME IF SUSPENDED"
+  - "USE WAREHOUSE STAR_WH"
+
+models:
+  star_designs_dbt:
+    staging:
+      +schema: transformed_staging
+      +materialized: view
+    marts:
+      +schema: transformed_mart
+      +materialized: table
+    # This block configures where all snapshots in this project will land:
+    snapshots:
+      +schema: transformed_snapshot
+      +enabled: true # Ensures they are enabled by default
+
+# Remove any duplicated 'snapshots:' block that appears lower down in your file.

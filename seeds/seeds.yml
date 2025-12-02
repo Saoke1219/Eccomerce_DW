@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: payment_methods
+    description: "Lookup table to group payment types into standard categories"
+    columns:
+      - name: payment_method
+        tests:
+          - not_null
+          - unique
+
+  - name: sentiment_mapping
+    description: "Maps sentiment labels to numeric scores used in analytics"
+    columns:
+      - name: sentiment
+        tests:
+          - not_null
+          - unique
